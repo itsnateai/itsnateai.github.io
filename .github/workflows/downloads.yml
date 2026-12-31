@@ -1,0 +1,34 @@
+# Once a day: puts the newest download totals on the page.
+# It uses no add-ons and no stored keys. GitHub's pass for this run only works on this project, and ends with the run.
+name: Update the download totals
+
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write # save the page
+  pages: write # ask GitHub to show the new page
+
+concurrency:
+  group: downloads
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Count, and save the page if a number changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git clone --quiet --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" site
+          cd site
+          node .github/update-downloads.mjs
+          if git diff --quiet; then echo "Nothing new today"; exit 0; fi
+          test "$(git diff --name-only)" = "index.html"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet --all --message "Update the download totals"
+          git push --quiet
+          gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
