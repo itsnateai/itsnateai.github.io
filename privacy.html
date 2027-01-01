@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Privacy: what the NaTech apps do with your data</title>
+<meta name="description" content="What MicMute, CapsNumTray, MWBToggle, SyncthingPause and Display Off read, keep and send. They send us nothing.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eff4f1">
+<link rel="canonical" href="https://itsnateai.github.io/privacy.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/hubot-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="sheet">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="top">
+  <a class="brand" href="/"><svg viewBox="0 0 27 27" aria-hidden="true"><rect x="0" y="0" width="7" height="27" rx="3" fill="#f04a3b"/><rect x="10" y="0" width="7" height="27" rx="3" fill="#2fae24"/><rect x="20" y="0" width="7" height="27" rx="3" fill="#1c93e0"/></svg>NaTech</a>
+  <a class="handle" href="https://github.com/itsnateai" aria-label="itsnateai on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>itsnateai</span></a>
+</header>
+<main class="safe" id="text">
+  <h1>Privacy</h1>
+  <p class="lead">MicMute, CapsNumTray, MWBToggle, SyncthingPause and Display Off run on your own PC and keep their settings there. They have no account, no ads and no usage tracking, and they don’t send us anything.</p>
+  <p class="changed">Last changed: January 1, 2027</p>
+  <dl>
+    <div><dt>MicMute</dt><dd><p>Mutes and unmutes your microphone through Windows. It never records, listens to or sends sound. It keeps a short list of the microphones it muted, so it still knows after a crash.</p></dd></div>
+    <div><dt>CapsNumTray</dt><dd><p>Shows whether Caps Lock, Num Lock and Scroll Lock are on. To notice a change at once, it asks Windows to tell it about every key press. It only checks whether the key was one of those three. It doesn’t keep or send any key.</p></dd></div>
+    <div><dt>MWBToggle</dt><dd><p>Reads and changes two settings of PowerToys Mouse Without Borders: clipboard sharing and file transfer. It doesn’t read your clipboard.</p><p>Before each change it saves a copy of the PowerToys settings file beside the original, called settings.json.bak. That copy holds everything in the file, including your Mouse Without Borders security key.</p></dd></div>
+    <div><dt>SyncthingPause</dt><dd><p>Talks to your own Syncthing, at the address you set. It keeps your Syncthing API key in its settings file, and it remembers which folders and devices you paused. If you use Backup Settings, the copy has the API key in it too, so keep it somewhere safe.</p><p>If you turn on pausing on public networks, it asks Windows whether your network is public or private. Syncthing itself connects to your other devices under its own rules.</p></dd></div>
+    <div><dt>Display Off</dt><dd><p>Turns your screens off. While it does that, it checks how long the mouse and keyboard haven’t been used. If you turn on the automatic option, it checks that all the time. It writes those times in its log, but never which keys you pressed.</p></dd></div>
+    <div><dt>Hotkeys</dt><dd><p>The apps with hotkeys react only to the ones you choose. While you’re picking one, the app reads the keys you press in that window.</p></dd></div>
+    <div><dt>Log files</dt><dd><p>MicMute, MWBToggle and Display Off keep small logs on your PC to help find problems. SyncthingPause does that only if you turn it on, and CapsNumTray keeps none. The apps never send them anywhere.</p><p>A log can contain microphone names, Syncthing folder and device IDs, and file locations, which often include your Windows user name. Look through a log before you share it.</p></dd></div>
+    <div><dt>Where it’s kept</dt><dd><p>Settings and logs are ordinary files on your PC, and you can open them yourself. The apps don’t encrypt them, so anyone who can use your Windows account can read them.</p></dd></div>
+    <div><dt>Updates</dt><dd><p>If you got an app from the Microsoft Store, the Store updates it. If you got it from GitHub, it contacts GitHub when you look for an update, and GitHub sees your internet address, as any website does.</p><p>SyncthingPause can also ask your Syncthing whether there’s a newer Syncthing, if you choose that. Syncthing then contacts its own update server.</p></dd></div>
+    <div><dt>What Microsoft shows us</dt><dd><p>This is only about apps from the Microsoft Store. Microsoft gives us totals, such as how many PCs have an app, in which countries, how often it’s used and how often it crashes. It can also give us technical details of a crash.</p><p>You decide how much Windows sends to Microsoft: open Settings, then Privacy &amp; security, then Diagnostics &amp; feedback. If you buy an app, Microsoft handles the payment and we never see your card.</p></dd></div>
+    <div><dt>Removing your data</dt><dd><p>Uninstall the app, or delete it if you downloaded it from GitHub. Some files can stay behind: a settings file beside the program, a folder with the app’s name in AppData, backups you saved, and settings.json.bak beside the PowerToys settings. You can delete all of those.</p></dd></div>
+    <div><dt>Questions</dt><dd><p>Open an issue on the app’s page on <a href="https://github.com/itsnateai">GitHub</a>. Issues are public, so leave out anything private.</p></dd></div>
+  </dl>
+</main>
+<footer>
+  <div class="links"><a class="button line" href="/">See the apps</a></div>
+  <p>This page has no trackers or cookies and loads nothing from anyone else.</p>
+</footer>
+</body>
+</html>
