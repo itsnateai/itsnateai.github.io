@@ -60,7 +60,7 @@ html[data-caps='on'] :is(h1, h2, h3) { text-transform: uppercase; font-stretch: 
 .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 1.35rem; font-weight: 800; font-stretch: 122%; letter-spacing: -.03em; text-decoration: none }
 .brand svg { width: 27px; height: 27px }
 .top .handle { min-height: 44px; display: inline-flex; align-items: center; gap: 9px; padding: 0 12px; border-radius: 6px; color: var(--ink); font-size: 1rem; text-decoration: none }
-.top .handle:hover { background: #d9e3dd }
+.top a.handle:hover { background: #d9e3dd }
 .top .handle svg { width: 22px; height: 22px }
 .hero { min-height: calc(100dvh - var(--bar) - var(--head)); display: flex; flex-direction: column; justify-content: center; gap: 28px; padding-bottom: 56px }
 .actions { display: flex; flex-wrap: wrap; gap: 12px }

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>NaTech: free Windows tray apps to mute your mic and more</title>
+<meta name="description" content="Five free Windows 11 apps, built by Claude: a mic mute hotkey, a Syncthing pause button, a Caps Lock light, monitors off without sleep and more. Try them here.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eff4f1">
+<link rel="canonical" href="https://itsnateai.github.io/showcase/">
+<meta property="og:title" content="NaTech: the apps Windows should have come with">
+<meta property="og:description" content="Five free Windows 11 apps, built by Claude: a mic mute hotkey, a Syncthing pause button, a Caps Lock light, monitors off without sleep and more. Try them here.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://itsnateai.github.io/showcase/">
+<meta property="og:image" content="https://itsnateai.github.io/showcase/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The NaTech page: Windows should have come with these.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/hubot-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script type="module" src="/site.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#micmute">Skip to the apps</a>
+<header class="top">
+  <a class="brand" href="/showcase/"><svg viewBox="0 0 27 27" aria-hidden="true"><rect x="0" y="0" width="7" height="27" rx="3" fill="#f04a3b"/><rect x="10" y="0" width="7" height="27" rx="3" fill="#2fae24"/><rect x="20" y="0" width="7" height="27" rx="3" fill="#1c93e0"/></svg>NaTech</a>
+  <nav class="jumps" aria-label="Jump to an app"><a href="#micmute"><img src="/icons/micmute-on.png" width="22" height="22" alt="">MicMute</a><a href="#syncthingpause"><img src="/icons/syncthingpause-on.png" width="22" height="22" alt="">SyncthingPause</a><a href="#capsnumtray"><img src="/icons/capsnumtray-off.png" width="22" height="22" alt="">CapsNumTray</a><a href="#mwbtoggle"><img src="/icons/mwbtoggle-on.png" width="22" height="22" alt="">MWBToggle</a><a href="#displayoff"><img src="/icons/displayoff-on.png" width="22" height="22" alt="">Display Off</a></nav>
+  <span class="handle"><span>itsnateai</span></span>
+  <button class="opener" type="button" popovertarget="jump">Jump to</button>
+</header>
+<nav id="jump" popover aria-label="Jump to">
+  <a href="#micmute"><img src="/icons/micmute-on.png" width="22" height="22" alt="">MicMute</a><a href="#syncthingpause"><img src="/icons/syncthingpause-on.png" width="22" height="22" alt="">SyncthingPause</a><a href="#capsnumtray"><img src="/icons/capsnumtray-off.png" width="22" height="22" alt="">CapsNumTray</a><a href="#mwbtoggle"><img src="/icons/mwbtoggle-on.png" width="22" height="22" alt="">MWBToggle</a><a href="#displayoff"><img src="/icons/displayoff-on.png" width="22" height="22" alt="">Display Off</a>
+  <div class="rest"><a href="#made">Who we are</a><a href="#wall-of-releases">Versions</a><a href="#code">Clever bits</a><a href="#safe">Questions</a></div>
+</nav>
+<main>
+  <div class="stage">
+    <div class="words">
+      <section class="hero">
+        <h1>Windows should have come with these.</h1>
+        <p class="lead">Five small, free Windows apps, built by Claude. Mute your mic, pause a sync or turn off every screen with one press. They work on this page too, so try one.</p>
+        <div class="actions">
+          <button class="button solid try" id="lead-try" type="button" data-press="micmute">Mute the mic</button>
+          <a class="button line" href="#micmute">See all five</a>
+        </div>
+      </section>
+      <article class="app" id="micmute" aria-label="MicMute">
+        <div class="face"><img data-face="micmute" src="/icons/micmute-on.png" width="160" height="160" alt=""></div>
+        <h2>Wait, am I muted?</h2>
+        <p><strong>MicMute</strong> answers that at a glance. The microphone by the Windows clock is green when they can hear you and red when they can’t, and one hotkey mutes or unmutes you, whether you’re in a meeting or a game.</p>
+        <p>Some meeting apps turn your mic back on. Switch on the lock and it’s muted again about a second later.</p>
+        <p class="demo">Try it here. The wave is you talking. Your real mic isn’t touched.</p>
+        <div class="actions">
+          <button class="button solid try" type="button" data-press="micmute">Mute the mic</button>
+          <div class="get">
+            <a class="button line" href="https://github.com/itsnateai/MicMute/releases/latest/download/MicMute.exe" aria-label="Download MicMute">Download</a>
+          </div>
+          <button class="button line send" type="button" hidden data-name="MicMute" data-link="https://itsnateai.github.io/showcase/#micmute">Send to my PC</button>
+        </div>
+        <div class="command"><code>winget install itsnateai.MicMute</code><button type="button" data-copy="winget install itsnateai.MicMute" aria-label="Copy the install command for MicMute">Copy</button></div>
+        <div class="story"><p>Somebody on GitHub sent us a list of five things to change. We built all five.</p></div>
+        <p class="know">It’s a big download because everything it needs is inside. If your PC already has .NET 10, take the <a href="https://github.com/itsnateai/MicMute/releases/latest/download/MicMute-small.exe">small version</a>.</p>
+      </article>
+      <article class="app" id="syncthingpause" aria-label="SyncthingPause">
+        <div class="face"><img data-face="syncthingpause" src="/icons/syncthingpause-on.png" width="160" height="160" alt=""></div>
+        <h2>The sync can wait.</h2>
+        <p>When Syncthing has a lot of files to copy, it can slow down your internet and everything else you’re doing.</p>
+        <p><strong>SyncthingPause</strong> is a small Windows tray app that pauses it with one click. Pick five minutes or half an hour and it starts again by itself.</p>
+        <p class="demo">Try it here. Everything that moves on this page holds still until you press again.</p>
+        <div class="actions">
+          <button class="button solid try" type="button" data-press="syncthingpause">Pause everything</button>
+          <div class="get">
+            <a class="button line" href="https://github.com/itsnateai/syncthingpause/releases/latest/download/SyncthingPause.exe" aria-label="Download SyncthingPause">Download</a>
+          </div>
+          <button class="button line send" type="button" hidden data-name="SyncthingPause" data-link="https://itsnateai.github.io/showcase/#syncthingpause">Send to my PC</button>
+        </div>
+        <div class="command"><code>winget install itsnateai.SyncthingPause</code><button type="button" data-copy="winget install itsnateai.SyncthingPause" aria-label="Copy the install command for SyncthingPause">Copy</button></div>
+        
+        <p class="know">You’ll need Syncthing too. This runs it for you and keeps it out of sight. </p>
+      </article>
+      <article class="app" id="capsnumtray" aria-label="CapsNumTray">
+        <div class="face"><img data-face="capsnumtray" src="/icons/capsnumtray-off.png" width="160" height="160" alt=""></div>
+        <h2>wHY IS IT TYPING LIKE THIS?</h2>
+        <p>Caps Lock is easy to hit and hard to notice. <strong>CapsNumTray</strong> puts a little Caps Lock light by the Windows clock, so you find out before the password gets refused again.</p>
+        <p>Click the light and Caps Lock is off. Num Lock gets one too.</p>
+        <p class="demo">Try it here. Press the real Caps Lock on your keyboard and watch the headings.</p>
+        <div class="actions">
+          <button class="button solid try" type="button" data-press="capsnumtray">Turn on Caps Lock</button>
+          <div class="get">
+            <a class="button line" href="https://github.com/itsnateai/CaplockNumlock/releases/latest/download/CapsNumTray.exe" aria-label="Download CapsNumTray">Download</a>
+          </div>
+          <button class="button line send" type="button" hidden data-name="CapsNumTray" data-link="https://itsnateai.github.io/showcase/#capsnumtray">Send to my PC</button>
+        </div>
+        <div class="command"><code>winget install itsnateai.CapsNumTray</code><button type="button" data-copy="winget install itsnateai.CapsNumTray" aria-label="Copy the install command for CapsNumTray">Copy</button></div>
+        
+        <p class="know">There’s a Scroll Lock light too. Turn it on in Settings. </p>
+      </article>
+      <article class="app" id="mwbtoggle" aria-label="MWBToggle">
+        <div class="face"><img data-face="mwbtoggle" src="/icons/mwbtoggle-on.png" width="160" height="160" alt=""></div>
+        <h2>Choose when your PCs share a clipboard.</h2>
+        <p>Mouse Without Borders is a free Microsoft tool for using one mouse and keyboard on several PCs. It also shares whatever you copy.</p>
+        <p><strong>MWBToggle</strong> turns clipboard and file sharing on and off with one key, so you decide what goes across.</p>
+        <p class="demo">Try it here. The picture is two PCs side by side. Cut the link and one goes dark.</p>
+        <div class="actions">
+          <button class="button solid try" type="button" data-press="mwbtoggle">Stop sharing</button>
+          <div class="get">
+            <a class="button line" href="https://github.com/itsnateai/MousewithoutBordersToggle/releases/latest/download/MWBToggle.exe" aria-label="Download MWBToggle">Download</a>
+          </div>
+          <button class="button line send" type="button" hidden data-name="MWBToggle" data-link="https://itsnateai.github.io/showcase/#mwbtoggle">Send to my PC</button>
+        </div>
+        <div class="command"><code>winget install itsnateai.MWBToggle</code><button type="button" data-copy="winget install itsnateai.MWBToggle" aria-label="Copy the install command for MWBToggle">Copy</button></div>
+        
+        <p class="know">It only makes sense if you use Mouse Without Borders, which comes with Microsoft PowerToys. </p>
+      </article>
+      <article class="app" id="displayoff" aria-label="Display Off">
+        <div class="face"><img data-face="displayoff" src="/icons/displayoff-on.png" width="160" height="160" alt=""></div>
+        <h2>The PC has to stay on. The screen doesn’t.</h2>
+        <p>Handy when something big is downloading overnight. Double-click <strong>Display Off</strong> and it turns off every monitor without putting the PC to sleep. Move the mouse and they’re back.</p>
+        <p class="demo">Try it here. It really does turn this page off.</p>
+        <div class="actions">
+          <button class="button solid try" type="button" data-press="displayoff">Turn the screen off</button>
+          <div class="get">
+            <a class="button line" href="https://github.com/itsnateai/displayoff/releases/latest/download/displayoff.zip" aria-label="Download Display Off">Download</a>
+          </div>
+          <button class="button line send" type="button" hidden data-name="Display Off" data-link="https://itsnateai.github.io/showcase/#displayoff">Send to my PC</button>
+        </div>
+        
+        <div class="story"><p>Somebody told us that double-clicking the icon did nothing on their PC. We fixed it for everyone.</p></div>
+        <p class="know">It comes as a folder. Unzip it anywhere and open the app inside. </p>
+      </article>
+    </div>
+    <div class="panel" aria-hidden="true"><img class="plain" src="/icons/micmute-on.png" width="384" height="384" alt=""><canvas></canvas></div>
+  </div>
+
+  <section class="made" id="made">
+    <h2>Who’s “we”?</h2>
+    <div class="who">
+      <p><strong>Me.</strong> I come up with the apps, test them on my own PC and decide when they’re ready.</p>
+      <p><strong>Claude,</strong> the AI from Anthropic. It writes the code and fixes the bugs.</p>
+      <p><strong>More Claudes.</strong> They try to break it before it gets to you.</p>
+      <p>This page was made the same way.</p>
+    </div>
+  </section>
+
+  <section class="night" id="wall-of-releases">
+    <h2>We don’t stop at version one.</h2>
+    <p class="lead">Every icon is a version we’ve released. Drag the slider back to the very first one and watch them build up.</p>
+    <div class="filters" role="group" aria-label="Show one app">
+      <button type="button" data-only="0" aria-pressed="false"><img src="/icons/micmute-on.png" width="24" height="24" alt="">MicMute</button>
+      <button type="button" data-only="1" aria-pressed="false"><img src="/icons/syncthingpause-on.png" width="24" height="24" alt="">SyncthingPause</button>
+      <button type="button" data-only="2" aria-pressed="false"><img src="/icons/capsnumtray-on.png" width="24" height="24" alt="">CapsNumTray</button>
+      <button type="button" data-only="3" aria-pressed="false"><img src="/icons/mwbtoggle-on.png" width="24" height="24" alt="">MWBToggle</button>
+      <button type="button" data-only="4" aria-pressed="false"><img src="/icons/displayoff-on.png" width="24" height="24" alt="">Display Off</button>
+    </div>
+    <div class="holder"><canvas id="wall" role="img" aria-label="A wall of small app icons, one for every version in order"></canvas></div>
+    <div class="when">
+      <input id="when" type="range" min="1" max="214" value="214" aria-label="Go back through the versions">
+      <output id="release" for="when">Point at an icon to see which one it is.</output>
+    </div>
+  </section>
+
+  <section class="night code" id="code">
+    <h2>The clever bits</h2>
+    <p class="lead">Real code from the apps, and what it does.</p>
+    <article class="trick">
+      <div><h3>It finds your mic by counting</h3><p>Windows keeps its sound controls in a long row, like mailboxes with no names on them. MicMute counts along to the right one and opens it.</p><p>From AudioManager.cs in MicMute</p></div>
+      <pre tabindex="0" aria-label="Code from AudioManager.cs"><code><span class="k">nint</span> vtable = Marshal.<span class="f">ReadIntPtr</span>(pEnum);
+<span class="k">nint</span> fnPtr = Marshal.<span class="f">ReadIntPtr</span>(vtable,
+    <span class="n">VT_GetDefaultAudioEndpoint</span>
+        * <span class="k">nint</span>.Size);
+<span class="k">var</span> fn = Marshal
+    .<span class="f">GetDelegateForFunctionPointer</span>
+    &lt;GetDefaultEndpointDelegate&gt;(fnPtr);
+<span class="k">return</span> <span class="f">fn</span>(pEnum, 1, role, <span class="k">out</span> pDev);</code></pre>
+    </article>
+    <article class="trick">
+      <div><h3>It makes a stubborn screen stay off</h3><p>Tell some laptops to turn the screen off and it pops straight back on. So we set Windows’ own screen timer to one second, wait for it, then put your setting back. Even after a crash.</p><p>From native_blank.py in Display Off</p></div>
+      <pre tabindex="0" aria-label="Code from native_blank.py"><code><span class="f">_write_sentinel</span>(saved_ac, saved_dc)
+<span class="k">try</span>:
+    <span class="f">_write_display_timeouts</span>(
+        <span class="n">_BLANK_TIMEOUT_SECONDS</span>,
+        <span class="n">_BLANK_TIMEOUT_SECONDS</span>)
+    <span class="f">_sleep_with_idle_log</span>(sleep_seconds)
+<span class="k">finally</span>:
+    <span class="f">_write_display_timeouts</span>(
+        saved_ac, saved_dc)</code></pre>
+    </article>
+  </section>
+
+  <section class="safe" id="safe">
+    <h2>Fair questions</h2>
+    <dl>
+      <div><dt>What’s the catch?</dt><dd>There isn’t one. No ads, no account, no paid version.</dd></div>
+      <div><dt>Are you watching what I do?</dt><dd>No. None of the apps reports what you do. When one looks for an update it asks GitHub, where the code lives, and that’s all.</dd></div>
+      <div><dt>Why is Windows warning me?</dt><dd>Windows does that for apps without a paid certificate. Ours are free, so we don’t buy one. Choose More info, then Run anyway. If you’d like to check first, every release lists a fingerprint (SHA-256) to compare.</dd></div>
+      <div><dt>Will it work on my computer?</dt><dd>If it runs Windows 11, yes. That’s what we make them for. On your phone right now? Save this page and open it on the PC.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p>All the code is public on GitHub, under the name itsnateai.</p>
+  <p>This page has no trackers or cookies and loads nothing from anyone else.</p>
+  <p>NaTech is independent. Claude is made by Anthropic, Syncthing by the Syncthing Foundation, and PowerToys and Windows by Microsoft. None of them made or approved these apps.</p>
+  <p>Most of the apps have Microsoft’s .NET built in. <a href="/licenses/dotnet.txt">Its licences are here.</a></p>
+</footer>
+
+<nav class="tray" aria-label="Main">
+  <div class="places"><a href="#micmute">Apps</a><a href="#made">Who we are</a><a href="#wall-of-releases">Versions</a><a href="#code">Clever bits</a><a href="#safe">Questions</a></div>
+  <div class="icons">
+    <button type="button" data-press="micmute" aria-pressed="false"><img src="/icons/micmute-on.png" width="32" height="32" alt="MicMute: mute the mic"><span class="tip" aria-hidden="true">MicMute</span></button>
+    <button type="button" data-press="syncthingpause" aria-pressed="false"><img src="/icons/syncthingpause-on.png" width="32" height="32" alt="SyncthingPause: pause everything"><span class="tip" aria-hidden="true">SyncthingPause</span></button>
+    <button type="button" data-press="capsnumtray" aria-pressed="false"><img src="/icons/capsnumtray-off.png" width="32" height="32" alt="CapsNumTray: turn on caps lock"><span class="tip" aria-hidden="true">CapsNumTray</span></button>
+    <button type="button" data-press="mwbtoggle" aria-pressed="false"><img src="/icons/mwbtoggle-on.png" width="32" height="32" alt="MWBToggle: stop sharing"><span class="tip" aria-hidden="true">MWBToggle</span></button>
+    <button type="button" data-press="displayoff"><img src="/icons/displayoff-on.png" width="32" height="32" alt="Display Off: turn the screen off"><span class="tip" aria-hidden="true">Display Off</span></button>
+    <time id="clock"></time>
+  </div>
+</nav>
+<div id="bubble" role="status"></div>
+<div id="dark" role="status" hidden><p></p></div>
+<div id="icons" hidden><img data-icon="micmute-on" src="/icons/micmute-on.png" width="32" height="32" alt=""><img data-icon="micmute-off" src="/icons/micmute-off.png" width="32" height="32" alt=""><img data-icon="syncthingpause-on" src="/icons/syncthingpause-on.png" width="32" height="32" alt=""><img data-icon="syncthingpause-off" src="/icons/syncthingpause-off.png" width="32" height="32" alt=""><img data-icon="capsnumtray-on" src="/icons/capsnumtray-on.png" width="32" height="32" alt=""><img data-icon="capsnumtray-off" src="/icons/capsnumtray-off.png" width="32" height="32" alt=""><img data-icon="mwbtoggle-on" src="/icons/mwbtoggle-on.png" width="32" height="32" alt=""><img data-icon="mwbtoggle-off" src="/icons/mwbtoggle-off.png" width="32" height="32" alt=""><img data-icon="displayoff-on" src="/icons/displayoff-on.png" width="32" height="32" alt=""></div>
+<script type="application/json" id="facts">{"apps":{"micmute":{"name":"MicMute","press":["Mute the mic","Unmute the mic"]},"syncthingpause":{"name":"SyncthingPause","press":["Pause everything","Start it again"]},"capsnumtray":{"name":"CapsNumTray","press":["Turn on Caps Lock","Turn off Caps Lock"]},"mwbtoggle":{"name":"MWBToggle","press":["Stop sharing","Share again"]},"displayoff":{"name":"Display Off","press":["Turn the screen off","Turn the screen off"]}},"wall":[[0,"v1.5.0","2026-03-09"],[0,"v1.6.0","2026-03-09"],[0,"v1.7.0","2026-03-10"],[2,"v1.0.0","2026-03-10"],[2,"v1.1.0","2026-03-10"],[0,"v1.8.0","2026-03-10"],[2,"v1.3.0","2026-03-12"],[2,"v1.3.1","2026-03-12"],[3,"v1.4.0","2026-03-12"],[1,"v1.2.0","2026-03-12"],[0,"v1.8.1","2026-03-12"],[3,"v1.4.1","2026-03-12"],[2,"v1.4.0","2026-03-12"],[1,"v1.4.0","2026-03-13"],[1,"v1.5.0","2026-03-13"],[3,"v1.4.2","2026-03-14"],[0,"v1.8.3","2026-03-14"],[3,"v1.5.0","2026-03-14"],[3,"v2.0.0","2026-03-18"],[3,"v2.1.0","2026-03-18"],[3,"v2.2.0","2026-03-18"],[3,"v2.3.0","2026-03-18"],[0,"v2.0.0","2026-03-18"],[2,"v2.0.0","2026-03-18"],[1,"v2.1.0","2026-03-19"],[3,"v2.3.1","2026-03-19"],[0,"v2.0.1","2026-03-19"],[1,"v2.1.1","2026-03-19"],[2,"v2.0.1","2026-03-19"],[1,"v2.1.2","2026-03-19"],[2,"v2.0.2","2026-03-25"],[0,"v2.0.2","2026-03-25"],[2,"v2.1.0","2026-03-31"],[1,"v2.1.3","2026-04-03"],[0,"v2.1.0","2026-04-10"],[2,"v2.2.0","2026-04-10"],[1,"v2.2.0","2026-04-10"],[3,"v2.4.0","2026-04-10"],[1,"v2.2.1","2026-04-13"],[1,"v2.2.2","2026-04-13"],[0,"v2.1.1","2026-04-13"],[2,"v2.2.1","2026-04-13"],[2,"v2.2.2","2026-04-13"],[1,"v2.2.3","2026-04-13"],[0,"v2.1.2","2026-04-13"],[3,"v2.4.2","2026-04-13"],[0,"v2.1.3","2026-04-13"],[2,"v2.2.3","2026-04-13"],[1,"v2.2.4","2026-04-13"],[3,"v2.4.3","2026-04-13"],[2,"v2.2.4","2026-04-16"],[0,"v2.1.4","2026-04-16"],[2,"v2.2.5","2026-04-16"],[1,"v2.2.5","2026-04-16"],[3,"v2.5.0","2026-04-16"],[0,"v2.1.5","2026-04-16"],[2,"v2.2.6","2026-04-17"],[3,"v2.5.1","2026-04-17"],[2,"v2.2.7","2026-04-17"],[2,"v2.2.8","2026-04-17"],[3,"v2.5.2","2026-04-17"],[1,"v2.2.6","2026-04-17"],[0,"v2.1.6","2026-04-17"],[3,"v2.5.3","2026-04-17"],[3,"v2.5.4","2026-04-17"],[0,"v2.1.8","2026-04-17"],[3,"v2.5.5","2026-04-17"],[3,"v2.5.6","2026-04-17"],[3,"v2.5.7","2026-04-17"],[0,"v2.1.9","2026-04-18"],[3,"v2.5.8","2026-04-18"],[0,"v2.1.10","2026-04-18"],[3,"v2.5.9","2026-04-18"],[3,"v2.5.10","2026-04-18"],[2,"v2.2.9","2026-04-18"],[2,"v2.2.10","2026-04-18"],[4,"v1.3.0","2026-04-18"],[1,"v2.2.32","2026-04-19"],[1,"v2.2.33","2026-04-19"],[1,"v2.2.34","2026-04-19"],[2,"v2.3.0","2026-04-23"],[2,"v2.3.1","2026-04-23"],[3,"v2.5.11","2026-04-24"],[3,"v2.5.12","2026-04-24"],[3,"v2.5.13","2026-04-24"],[0,"v2.1.11","2026-04-24"],[1,"v2.2.35","2026-04-24"],[0,"v2.1.12","2026-04-25"],[3,"v2.5.14","2026-04-25"],[2,"v2.3.2","2026-04-25"],[1,"v2.2.36","2026-04-25"],[1,"v2.2.38","2026-05-01"],[1,"v2.2.39","2026-05-07"],[1,"v2.2.40","2026-05-07"],[1,"v2.2.41","2026-05-07"],[1,"v2.2.42","2026-05-07"],[1,"v2.3.0","2026-05-07"],[1,"v2.3.1","2026-05-07"],[1,"v2.3.2","2026-05-07"],[1,"v2.3.3","2026-05-07"],[1,"v2.3.4","2026-05-07"],[1,"v2.3.5","2026-05-07"],[1,"v2.3.6","2026-05-08"],[1,"v2.3.7","2026-05-08"],[1,"v2.3.8","2026-05-08"],[1,"v2.3.9","2026-05-08"],[1,"v2.3.10","2026-05-08"],[1,"v2.3.11","2026-05-08"],[0,"v2.1.13","2026-05-08"],[3,"v2.5.15","2026-05-08"],[3,"v2.5.16","2026-05-08"],[1,"v3.0.0","2026-05-09"],[1,"v3.0.1","2026-05-14"],[0,"v2.1.14","2026-05-15"],[2,"v2.3.3","2026-05-15"],[3,"v2.5.17","2026-05-15"],[4,"v1.7.0","2026-05-15"],[4,"v1.7.1","2026-05-15"],[0,"v2.1.15","2026-05-15"],[2,"v2.4.0","2026-05-16"],[2,"v2.4.1","2026-05-16"],[2,"v2.4.2","2026-05-16"],[2,"v2.4.3","2026-05-16"],[2,"v2.4.4","2026-05-16"],[2,"v2.4.5","2026-05-16"],[1,"v3.1.0","2026-05-17"],[2,"v2.4.6","2026-05-17"],[3,"v2.5.18","2026-05-18"],[2,"v2.4.7","2026-05-18"],[0,"v2.2.0","2026-05-18"],[0,"v2.2.1","2026-05-18"],[1,"v3.2.0","2026-05-18"],[0,"v2.2.2","2026-05-18"],[1,"v3.2.1","2026-05-18"],[0,"v2.2.3","2026-05-18"],[0,"v2.2.4","2026-05-18"],[0,"v2.2.6","2026-05-18"],[1,"v3.2.5","2026-05-18"],[1,"v3.2.6","2026-05-18"],[1,"v3.2.7","2026-05-18"],[0,"v2.2.7","2026-05-18"],[1,"v3.2.8","2026-05-18"],[1,"v3.2.9","2026-05-18"],[1,"v3.2.10","2026-05-18"],[1,"v3.2.11","2026-05-18"],[4,"v1.7.5","2026-05-21"],[4,"v1.7.6","2026-05-21"],[4,"v1.7.7","2026-05-21"],[4,"v1.7.8","2026-05-21"],[4,"v1.7.9","2026-05-21"],[4,"v1.7.10","2026-05-21"],[4,"v1.7.11","2026-05-21"],[4,"v1.7.12","2026-05-21"],[4,"v1.7.13","2026-05-22"],[4,"v1.7.14","2026-05-22"],[4,"v1.7.15","2026-05-22"],[4,"v1.7.16","2026-05-22"],[4,"v1.7.17","2026-05-22"],[4,"v1.7.18","2026-05-22"],[4,"v1.7.19","2026-05-22"],[4,"v1.7.20","2026-05-22"],[3,"v2.5.19","2026-05-22"],[3,"v2.5.20","2026-05-23"],[4,"v1.7.22","2026-05-27"],[4,"v1.7.23","2026-05-27"],[4,"v1.7.24","2026-06-01"],[2,"v2.4.8","2026-06-04"],[4,"v1.7.25","2026-06-04"],[2,"v2.4.9","2026-06-04"],[0,"v2.3.0","2026-06-04"],[3,"v2.5.21","2026-06-04"],[3,"v2.5.22","2026-06-04"],[1,"v3.2.12","2026-06-05"],[1,"v3.2.13","2026-06-05"],[1,"v3.2.14","2026-06-05"],[3,"v2.5.23","2026-06-05"],[2,"v2.4.10","2026-06-05"],[3,"v2.5.24","2026-06-05"],[1,"v3.2.15","2026-06-05"],[0,"v2.3.1","2026-06-05"],[4,"v1.7.26","2026-06-05"],[0,"v2.3.2","2026-06-05"],[2,"v2.4.11","2026-06-05"],[1,"v3.2.16","2026-06-05"],[1,"v3.2.17","2026-06-05"],[2,"v2.4.12","2026-06-05"],[2,"v2.4.13","2026-06-05"],[4,"v1.7.27","2026-06-05"],[1,"v3.2.18","2026-06-05"],[4,"v1.7.28","2026-06-05"],[4,"v1.7.29","2026-12-23"],[4,"v1.7.30","2026-12-23"],[4,"v1.7.31","2026-12-23"],[2,"v2.6.0","2026-12-23"],[4,"v1.7.32","2026-12-23"],[0,"v2.4.0","2026-12-23"],[0,"v2.4.1","2026-12-23"],[0,"v2.4.2","2026-12-24"],[0,"v2.4.3","2026-12-24"],[2,"v2.7.0","2026-12-24"],[4,"v1.7.33","2026-12-24"],[3,"v2.6.0","2026-12-24"],[3,"v2.6.1","2026-12-24"],[1,"v3.3.0","2026-12-24"],[1,"v3.3.1","2026-12-24"],[1,"v3.3.2","2026-12-24"],[3,"v2.6.2","2026-12-25"],[2,"v2.7.1","2026-12-25"],[2,"v2.7.2","2026-12-31"],[0,"v2.4.4","2026-12-31"],[3,"v2.6.3","2026-12-31"],[1,"v3.3.3","2026-12-31"],[4,"v1.7.34","2026-12-31"],[4,"v1.7.35","2027-01-01"]]}</script>
+</body>
+</html>
